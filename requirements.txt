@@ -1,0 +1,38 @@
+# ── Core PDF processing ────────────────────────────────────────────────────────
+pymupdf>=1.23.0             # fitz — PDF rendering and text extraction
+pdfplumber>=0.10.0          # table extraction from digital-native PDFs
+camelot-py[cv]>=0.11.0      # lattice/stream table extraction (needs opencv)
+
+# ── OCR ────────────────────────────────────────────────────────────────────────
+paddleocr>=2.7.0            # primary OCR engine (better table layout awareness)
+paddlepaddle>=2.5.0         # PaddleOCR backend (CPU version)
+# paddlepaddle-gpu>=2.5.0   # uncomment if using GPU for OCR
+pytesseract>=0.3.10         # fallback OCR engine (Tesseract wrapper)
+Pillow>=10.0.0              # image handling
+opencv-python>=4.8.0        # image preprocessing (deskew, denoise)
+numpy>=1.24.0
+
+# ── LLM — HuggingFace Transformers backend ─────────────────────────────────────
+transformers>=4.40.0        # model loading and inference
+accelerate>=0.27.0          # device_map="auto" support
+bitsandbytes>=0.43.0        # 4-bit quantization (requires CUDA)
+torch>=2.1.0                # PyTorch (install separately with correct CUDA version)
+sentencepiece>=0.1.99       # tokenizer dependency for many models
+protobuf>=3.20.0
+
+# ── LLM — llama.cpp backend (CPU-friendly alternative) ────────────────────────
+# Uncomment if using GGUF models via llama-cpp-python instead of HuggingFace
+# llama-cpp-python>=0.2.50
+
+# ── Output and utilities ───────────────────────────────────────────────────────
+# (all other dependencies are stdlib: json, re, os, logging, argparse, datetime)
+
+# ── Testing ────────────────────────────────────────────────────────────────────
+pytest>=7.4.0
+pytest-cov>=4.1.0           # coverage reporting
+
+# ── Optional: FinGPT / financial-specific models ──────────────────────────────
+# FinGPT models are loaded via HuggingFace model hub — no extra pip install needed.
+# Just change LLM_MODEL_ID in config.py to e.g.:
+#   "FinGPT/fingpt-mt_llama2-7b_lora"   (requires peft)
+# peft>=0.9.0               # uncomment if using LoRA-based FinGPT models
